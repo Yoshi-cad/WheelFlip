@@ -26,17 +26,36 @@
 ## インストール
 
 1. このリポジトリーの Releases から DMG をダウンロードして開きます。
-2. `WheelFlip.app` を「アプリケーション」フォルダーへドラッグします。
-3. アプリを開きます。メニューバーにマウスのアイコンが出ます。
+2. `WheelFlip.app` を `Applications`(アプリケーション)フォルダーへドラッグします。
 
-Apple の公証を受けていないため、初回は macOS に止められることがあります。
-その場合は「システム設定 > プライバシーとセキュリティ」を開き、WheelFlip の「このまま開く」を選んでください。
+   <img src="docs/install-1-dmg.png" width="380" alt="DMG を開いた画面。WheelFlip.app から Applications フォルダーへの矢印">
+
+3. 「アプリケーション」フォルダーの WheelFlip を開きます。初回は警告が出るので、次の手順で許可します。
+
+### 初回に「開いていません」と出たら
+
+WheelFlip は Apple の公証を受けていないため、初回は macOS に止められます。
+ダウンロード元がこのリポジトリーの Releases であることを確かめてから進めてください。
+
+**①** 警告が出たら「**完了**」を押します。青い「ゴミ箱に入れる」を押すと、アプリが削除されるので注意してください。
+
+<img src="docs/install-2-warning.png" width="296" alt="「WheelFlip.app は開いていません」という警告。「完了」に 1 の印">
+
+**②**「システム設定 > プライバシーとセキュリティ」を一番下までスクロールし、「"WheelFlip.app" がブロックされました」の横にある「**このまま開く**」を押します。
+
+<img src="docs/install-3-open-anyway.png" width="482" alt="「プライバシーとセキュリティ」のセキュリティ欄。「このまま開く」に 2 の印">
+
+この表示は、①で「完了」を押したあとに出ます。見当たらないときは、もう一度 WheelFlip を開いて①からやり直してください。
+
+**③** もう一度確認画面が出たら、開くほうを選びます。パスワードや Touch ID を求められたら、画面の案内に従ってください。
+
+メニューバーにマウスのアイコンが出れば起動は完了です。この操作は初回だけですが、更新版を入れたときは再び必要になることがあります。
 
 ### 最初の設定
 
 #### 1. アクセシビリティを許可する
 
-macOS 27.3 では、設定画面の名前が「アクセシビリティ」から**「システムとアプリの保護の上書き」**に変わっています。
+macOS 27.3 では、設定画面の名前が「アクセシビリティ」から「**システムとアプリの保護の上書き**」に変わっています。
 許可を求めるダイアログが出ないこともあるため、次の手順で追加してください。
 
 **①** メニューバーのマウスのアイコンをクリックし、「許可の設定画面を開く…」を選びます。
@@ -145,8 +164,17 @@ The menu shows the current status, followed by: reverse the mouse wheel, reverse
 3. Allow WheelFlip to control your Mac (see below).
 4. Turn on "Natural scrolling" in System Settings > Trackpad.
 
-The app is not notarized by Apple, so macOS may block it the first time.
-If so, go to System Settings > Privacy & Security and choose "Open Anyway" for WheelFlip.
+#### If macOS says the app was not opened
+
+The app is not notarized by Apple, so macOS blocks it the first time. Make sure you downloaded it from this repository's Releases, then:
+
+1. In the warning, click 「完了」 (Done). Do not click the blue button, which moves the app to the Trash.
+2. Go to System Settings > Privacy & Security, scroll to the bottom and click 「このまま開く」 (Open Anyway) next to the message about WheelFlip.app.
+3. If macOS asks again, choose to open the app and follow the instructions for your password or Touch ID.
+
+<img src="docs/install-2-warning.png" width="296" alt="Step 1: click Done in the warning">
+
+<img src="docs/install-3-open-anyway.png" width="482" alt="Step 2: click Open Anyway in Privacy & Security">
 
 #### Allowing WheelFlip
 
