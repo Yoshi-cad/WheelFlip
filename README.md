@@ -34,21 +34,60 @@ Apple の公証を受けていないため、初回は macOS に止められる�
 
 ### 最初の設定
 
-1. 「システム設定 > プライバシーとセキュリティ > アクセシビリティ」で WheelFlip をオンにします。
-2. 「システム設定 > トラックパッド」で「ナチュラルなスクロール」をオンにします。
+#### 1. アクセシビリティを許可する
 
-どちらの画面も、設定が必要なときは WheelFlip のメニューから開けます。
-動き始めると、メニューバーのアイコンが塗りつぶしに変わります。
+macOS 27.3 では、設定画面の名前が「アクセシビリティ」から**「システムとアプリの保護の上書き」**に変わっています。
+許可を求めるダイアログが出ないこともあるため、次の手順で追加してください。
 
-アクセシビリティの許可は、スクロールの向きを書き換えるために使います。
-受け取るのはスクロールのイベントだけです。キー入力やクリックは受け取らず、通信も行いません。
+**①** メニューバーのマウスのアイコンをクリックし、「許可の設定画面を開く…」を選びます。
+
+<img src="docs/permission-1-menu.png" width="330" alt="WheelFlip のメニュー。「許可の設定画面を開く…」に 1 の印">
+
+**②** 開いた画面で「+」を押し、**③**「最近の要求」にある「WheelFlip.app」を選びます。
+確認やパスワードの入力を求められたら、画面の案内に従ってください。
+
+<img src="docs/permission-2-add.png" width="492" alt="「システムとアプリの保護の上書き」の画面。「+」に 2、最近の要求の WheelFlip.app に 3 の印">
+
+「最近の要求」に出ないときは、「アプリを選択…」から「アプリケーション」フォルダーの WheelFlip を選びます。
+
+**④** 一覧に WheelFlip.app が加われば完了です。約 2 秒で動き始め、メニューバーのアイコンが塗りつぶしに変わります。アプリの再起動は不要です。
+
+<img src="docs/permission-3-done.png" width="468" alt="一覧に加わった WheelFlip.app。「この Mac 全体とすべてのアプリを制御します」と表示されている">
+
+<details>
+<summary>設定画面を自分で開く場合</summary>
+
+「システム設定 > プライバシーとセキュリティ」を下へスクロールし、「システムとアプリの保護の上書き」を開きます。
+
+<img src="docs/permission-settings.png" width="492" alt="「プライバシーとセキュリティ」の一覧。「システムとアプリの保護の上書き」に印">
+
+</details>
+
+<details>
+<summary>画面の名前が「アクセシビリティ」の macOS の場合</summary>
+
+「システム設定 > プライバシーとセキュリティ > アクセシビリティ」を開き、WheelFlip のスイッチをオンにします。
+
+</details>
+
+#### 2. 「ナチュラルなスクロール」をオンにする
+
+「システム設定 > トラックパッド」で「ナチュラルなスクロール」をオンにします。
+オフのときは、WheelFlip のメニューに設定画面を開く項目が出ます。
+
+#### この許可で行うこと
+
+「この Mac 全体とすべてのアプリを制御します」と表示されるのは、macOS がこの許可をまとめて扱うためです。
+WheelFlip はスクロールの向きを書き換えるためだけに使います。
+受け取るのはスクロールのイベントだけで、キー入力やクリックは受け取らず、通信も行いません。
 
 ## 使えないもの・困ったとき
 
 | 状況 | 説明 |
 |---|---|
 | Magic Mouse が反転しない | トラックパッドと同じ形式の信号を送るため、区別できず対象外です |
-| 更新したら動かなくなった | 以前の許可が無効になっています。アクセシビリティの一覧から WheelFlip を削除し、アプリを開き直して許可してください |
+| 更新したら動かなくなった | 以前の許可が無効になっています。許可の設定画面で WheelFlip を選んで「−」で削除し、アプリを開き直してから、もう一度追加してください |
+| メニューバーに「キーボードとマウスにアクセス中」と出る | 許可を使っているアプリを macOS が知らせる表示で、異常ではありません |
 | マウスとトラックパッドの向きが両方とも逆 | 「ナチュラルなスクロール」がオフになっています |
 
 ### アンインストール
@@ -103,20 +142,36 @@ The menu shows the current status, followed by: reverse the mouse wheel, reverse
 
 1. Download the DMG from this repository's Releases and open it.
 2. Drag `WheelFlip.app` to the Applications folder and open it.
-3. Turn on WheelFlip in System Settings > Privacy & Security > Accessibility.
+3. Allow WheelFlip to control your Mac (see below).
 4. Turn on "Natural scrolling" in System Settings > Trackpad.
 
 The app is not notarized by Apple, so macOS may block it the first time.
 If so, go to System Settings > Privacy & Security and choose "Open Anyway" for WheelFlip.
 
+#### Allowing WheelFlip
+
+On macOS 27.3 the Accessibility page has a new name (in Japanese, 「システムとアプリの保護の上書き」) and a "+" button instead of switches. macOS may not show a prompt, so add the app yourself:
+
+1. Click the mouse icon in the menu bar and choose 「許可の設定画面を開く…」 (Open the permission settings).
+2. Click "+" on the page that opens.
+3. Choose WheelFlip.app under the recent requests. If macOS asks for confirmation or a password, follow the instructions on screen.
+
+WheelFlip starts working in about two seconds. No restart is needed.
+
+<img src="docs/permission-1-menu.png" width="330" alt="Step 1: open the permission settings from the WheelFlip menu">
+
+<img src="docs/permission-2-add.png" width="492" alt="Steps 2 and 3: click + and choose WheelFlip.app">
+
+If your macOS still shows "Accessibility", go to System Settings > Privacy & Security > Accessibility and turn on WheelFlip.
+
 WheelFlip registers itself to open at login on first launch. You can turn this off with 「ログイン時に起動」 in its menu.
 
-The Accessibility permission is used to change the scroll direction. The app receives scroll events only, not key presses or clicks, and makes no network connections.
+This permission is used to change the scroll direction. The app receives scroll events only, not key presses or clicks, and makes no network connections.
 
 ### Limitations
 
 - Magic Mouse is not supported, because its scroll events look the same as the trackpad's.
-- After an update, remove WheelFlip from the Accessibility list, reopen the app and allow it again.
+- After an update, remove WheelFlip from the permission list with "−", reopen the app and add it again.
 
 ### Building
 
