@@ -7,7 +7,12 @@ cd "${0:A:h}"
 APP=build/WheelFlip.app
 DEST=/Applications/WheelFlip.app
 rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+if [[ ! -f AppIcon.icns || icon.swift -nt AppIcon.icns ]]; then
+  swift icon.swift build/AppIcon.iconset
+  iconutil -c icns build/AppIcon.iconset -o AppIcon.icns
+fi
+cp AppIcon.icns "$APP/Contents/Resources/"
 cp Info.plist "$APP/Contents/"
 swiftc -O -swift-version 5 -target "$(uname -m)-apple-macos13.0" main.swift -o "$APP/Contents/MacOS/WheelFlip"
 codesign --force --sign - "$APP"

@@ -1,5 +1,7 @@
 [![ライセンス: MIT](https://img.shields.io/badge/%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9-MIT-2e7d32)](LICENSE)
 
+<img src="docs/icon.png" width="128" alt="WheelFlip のアイコン">
+
 # WheelFlip
 
 日本語 | [English](#english)
@@ -9,6 +11,10 @@
 
 - **対応環境:** Apple Silicon の Mac、macOS 13 以降(動作確認は macOS 27)
 - **表示言語:** 日本語
+
+<img src="docs/menu.png" width="246" alt="メニューバーのアイコンをクリックしたときのメニュー。動作状態、マウスホイールを逆にする、横スクロールも逆にする、ログイン時に起動、終了が並ぶ">
+
+メニューバーのアイコンをクリックすると、このメニューが開きます。
 
 ## 主な機能
 
@@ -65,6 +71,7 @@ Swift 5.9 以降(Xcode 15 以降)が必要です。
 |---|---|
 | `main.swift` | アプリ本体とセルフテスト |
 | `Info.plist` | アプリの情報とバージョン番号 |
+| `icon.swift` | アプリのアイコンの作成 |
 | `build.sh` | ビルド、DMG の作成、インストール |
 
 ## 変更履歴
@@ -74,7 +81,7 @@ Swift 5.9 以降(Xcode 15 以降)が必要です。
 ## ライセンス
 
 [MIT License](LICENSE) です。著作権表示とライセンス文を残せば、商用も含めて自由に使用・改変・再配布できます。
-外部のライブラリや素材は同梱していません。
+外部のライブラリや素材は同梱していません。アプリのアイコンは `icon.swift` で描いた自作のものです。
 
 Mac、macOS、Magic Mouse は Apple の商標です。本アプリは同社と関係のない非公式のものです。
 
@@ -87,6 +94,10 @@ Keep natural scrolling on the trackpad while the mouse scrolls the traditional w
 
 - **Requirements:** Apple Silicon Mac, macOS 13 or later (tested on macOS 27)
 - **App language:** Japanese only
+
+<img src="docs/menu.png" width="246" alt="Menu shown when you click the menu bar icon">
+
+The menu shows the current status, followed by: reverse the mouse wheel, reverse horizontal scrolling too, open at login, and quit.
 
 ### Installation
 
