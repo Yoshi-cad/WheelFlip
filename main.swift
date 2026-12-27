@@ -2,6 +2,12 @@ import AppKit
 import ApplicationServices
 import ServiceManagement
 
+// MARK: - 言語
+
+/// macOS の言語(システム設定でアプリごとに選んだ言語を含む)が日本語なら日本語、それ以外は英語で表示する。
+let isJapanese = Bundle.main.preferredLocalizations.first == "ja"
+func L(_ ja: String, _ en: String) -> String { isJapanese ? ja : en }
+
 // MARK: - スクロール反転
 
 enum Flipper {
@@ -139,21 +145,21 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.addItem(i)
         }
         if !AXIsProcessTrusted() {
-            add("⚠️ アクセシビリティの許可が必要です", nil)
-            add("許可の設定画面を開く…", #selector(openAccessibility))
+            add(L("⚠️ アクセシビリティの許可が必要です", "⚠️ Accessibility permission is required"), nil)
+            add(L("許可の設定画面を開く…", "Open Permission Settings…"), #selector(openAccessibility))
         } else {
-            add(tap != nil ? "動作中" : (Prefs.enabled ? "⚠️ 開始できませんでした" : "停止中"), nil)
+            add(tap != nil ? L("動作中", "Running") : (Prefs.enabled ? L("⚠️ 開始できませんでした", "⚠️ Could not start") : L("停止中", "Paused")), nil)
         }
         if !Prefs.naturalScrolling {
-            add("⚠️ 「ナチュラルなスクロール」がオフです", nil)
-            add("トラックパッドの設定画面を開く…", #selector(openTrackpad))
+            add(L("⚠️ 「ナチュラルなスクロール」がオフです", "⚠️ “Natural scrolling” is off"), nil)
+            add(L("トラックパッドの設定画面を開く…", "Open Trackpad Settings…"), #selector(openTrackpad))
         }
         menu.addItem(.separator())
-        add("マウスホイールを逆にする", #selector(toggleEnabled), on: Prefs.enabled)
-        add("横スクロールも逆にする", #selector(toggleHorizontal), on: Prefs.horizontal)
+        add(L("マウスホイールを逆にする", "Reverse Mouse Wheel"), #selector(toggleEnabled), on: Prefs.enabled)
+        add(L("横スクロールも逆にする", "Reverse Horizontal Scrolling Too"), #selector(toggleHorizontal), on: Prefs.horizontal)
         menu.addItem(.separator())
-        add("ログイン時に起動", #selector(toggleLogin), on: SMAppService.mainApp.status == .enabled)
-        add("WheelFlip を終了", #selector(quit))
+        add(L("ログイン時に起動", "Open at Login"), #selector(toggleLogin), on: SMAppService.mainApp.status == .enabled)
+        add(L("WheelFlip を終了", "Quit WheelFlip"), #selector(quit))
     }
 
     @objc private func toggleEnabled() { Prefs.enabled.toggle(); sync() }

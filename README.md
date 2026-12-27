@@ -10,7 +10,7 @@
 トラックパッドは「ナチュラルなスクロール」のまま、マウスだけを従来の方向にできます。
 
 - **対応環境:** Apple Silicon の Mac、macOS 13 以降(動作確認は macOS 27)
-- **表示言語:** 日本語
+- **表示言語:** 日本語、英語(macOS の言語に合わせて切り替わります)
 
 <img src="docs/menu.png" width="246" alt="メニューバーのアイコンをクリックしたときのメニュー。動作状態、マウスホイールを逆にする、横スクロールも逆にする、ログイン時に起動、終了が並ぶ">
 
@@ -151,11 +151,9 @@ WheelFlip is a small menu bar app for Mac that reverses the scroll direction of 
 Keep natural scrolling on the trackpad while the mouse scrolls the traditional way.
 
 - **Requirements:** Apple Silicon Mac, macOS 13 or later (tested on macOS 27)
-- **App language:** Japanese only
+- **App language:** English and Japanese (follows the macOS language)
 
-<img src="docs/menu.png" width="246" alt="Menu shown when you click the menu bar icon">
-
-The menu shows the current status, followed by: reverse the mouse wheel, reverse horizontal scrolling too, open at login, and quit.
+<img src="docs/en-menu.png" width="290" alt="Menu shown when you click the menu bar icon">
 
 ### Installation
 
@@ -168,8 +166,8 @@ The menu shows the current status, followed by: reverse the mouse wheel, reverse
 
 The app is not notarized by Apple, so macOS blocks it the first time. Make sure you downloaded it from this repository's Releases, then:
 
-1. In the warning, click 「完了」 (Done). Do not click the blue button, which moves the app to the Trash.
-2. Go to System Settings > Privacy & Security, scroll to the bottom and click 「このまま開く」 (Open Anyway) next to the message about WheelFlip.app.
+1. In the warning, click "Done" (「完了」 in the image). Do not click the blue button, which moves the app to the Trash.
+2. Go to System Settings > Privacy & Security, scroll to the bottom and click "Open Anyway" (「このまま開く」 in the image) next to the message about WheelFlip.app.
 3. If macOS asks again, choose to open the app and follow the instructions for your password or Touch ID.
 
 <img src="docs/install-2-warning.png" width="296" alt="Step 1: click Done in the warning">
@@ -178,21 +176,25 @@ The app is not notarized by Apple, so macOS blocks it the first time. Make sure 
 
 #### Allowing WheelFlip
 
-On macOS 27.3 the Accessibility page has a new name (in Japanese, 「システムとアプリの保護の上書き」) and a "+" button instead of switches. macOS may not show a prompt, so add the app yourself:
+On macOS 27.3 the Accessibility page is called "System & App Protection Override" and a "+" button instead of switches. macOS may not show a prompt, so add the app yourself:
 
-1. Click the mouse icon in the menu bar and choose 「許可の設定画面を開く…」 (Open the permission settings).
+1. Click the mouse icon in the menu bar and choose "Open Permission Settings…".
 2. Click "+" on the page that opens.
-3. Choose WheelFlip.app under the recent requests. If macOS asks for confirmation or a password, follow the instructions on screen.
+3. Choose WheelFlip.app under the recent requests, or from the Applications folder if a file window opens. If macOS asks for confirmation or a password, follow the instructions on screen.
 
 WheelFlip starts working in about two seconds. No restart is needed.
 
-<img src="docs/permission-1-menu.png" width="330" alt="Step 1: open the permission settings from the WheelFlip menu">
+<img src="docs/en-permission-1-menu.png" width="330" alt="Step 1: open the permission settings from the WheelFlip menu">
 
-<img src="docs/permission-2-add.png" width="492" alt="Steps 2 and 3: click + and choose WheelFlip.app">
+<img src="docs/en-permission-2-add.png" width="504" alt="Step 2: click + on the System &amp; App Protection Override page">
+
+When WheelFlip.app appears in the list, you are done:
+
+<img src="docs/en-permission-3-done.png" width="468" alt="WheelFlip.app in the list with the note Control your entire Mac and all apps">
 
 If your macOS still shows "Accessibility", go to System Settings > Privacy & Security > Accessibility and turn on WheelFlip.
 
-WheelFlip registers itself to open at login on first launch. You can turn this off with 「ログイン時に起動」 in its menu.
+WheelFlip registers itself to open at login on first launch. You can turn this off with "Open at Login" in its menu.
 
 This permission is used to change the scroll direction. The app receives scroll events only, not key presses or clicks, and makes no network connections.
 
